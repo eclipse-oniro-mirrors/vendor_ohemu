@@ -139,6 +139,17 @@
           "features": [ "selinux_adapter_enforce=false" ]
         }
       ]
+    },
+    {
+      "subsystem": "distributeddatamgr",
+      "components": [
+        {
+          "component": "pasteboard",
+          "features": [
+            "pasteboard_qemu_enabled = true"
+          ]
+        }
+      ]
     }
   ]
 }
