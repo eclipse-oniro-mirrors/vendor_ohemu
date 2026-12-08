@@ -160,6 +160,17 @@
           ]
         }
       ]
+    },
+    {
+      "subsystem": "distributeddatamgr",
+      "components": [
+        {
+          "component": "pasteboard",
+          "features": [
+            "pasteboard_qemu_enabled = true"
+          ]
+        }
+      ]
     }
   ]
 }
