@@ -38,6 +38,14 @@ class LauncherTest(unittest.TestCase):
         self.assertEqual(second["sn"], "0123456789")
         self.assertEqual(second["mac"], "52:54:00:58:00:01")
 
+    def test_display_none_keeps_graphics_device(self):
+        resources = launcher.derive_resources(self.profile, "00")
+        args = launcher._display_args("none", self.profile, resources)
+        self.assertIn("-device", args)
+        self.assertIn("virtio-gpu-pci", args)
+        self.assertIn("none", args)
+        self.assertNotIn("-vnc", args)
+
     def test_accelerator_policy_by_host(self):
         capabilities = {"accelerators": {"kvm", "hvf", "whpx", "tcg"}}
         cases = (("linux", "x86_64", "kvm"), ("macos", "arm64", "hvf"), ("windows", "AMD64", "whpx"))

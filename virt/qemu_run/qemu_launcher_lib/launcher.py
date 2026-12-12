@@ -921,7 +921,11 @@ def _display_args(display: str, profile: Dict[str, Any], resources: Dict[str, An
         return device_args + ["-display", f"{display},gl=off"]
     if display == "cocoa":
         return device_args + ["-display", "cocoa"]
-    return ["-display", "none"]
+    # "none" only disables the host-side display backend. The guest graphics device
+    # (e.g. virtio-gpu-pci) must stay attached: the guest display stack (composer HDI,
+    # render_service) depends on /dev/dri/card0 and crash-loops the whole boot when the
+    # device is missing. Headless runs keep the GPU; the scanout simply goes nowhere.
+    return device_args + ["-display", "none"]
 
 
 def _serial_args(args: argparse.Namespace, run_dir: Path) -> List[str]:
